@@ -4,8 +4,7 @@ import { storePass } from "../../utils/storePass";
 import type { IUser } from "./auth.interface";
 
 const signupUserInDB = async (payload : IUser) => {
-  const { name, email, password } = payload;
-  const role = payload.role || "attendee";
+  const { name, email, password, role } = payload;
 
   const passHash = storePass.passHash(password);
   // console.log(passHash);
