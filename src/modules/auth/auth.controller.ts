@@ -25,6 +25,7 @@ const signUp: RequestHandler = async (req, res, next) => {
             success: false,
             message: "Invalid role",
           });
+          return;
         }
 
         const result = await authService.signupUserInDB(req.body);
