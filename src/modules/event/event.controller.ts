@@ -44,19 +44,20 @@ const getAllEvents = async (req: Request, res: Response) => {
 const getEventById = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    if(!Number.isInteger(id) || id <= 0 || id > 214748343){
+
+    if (!Number.isInteger(id) || id <= 0 || id > 214748343) {
       return res.status(400).json({
         success: false,
         message: "Invalid event id",
-      })
+      });
     }
     const result = await eventService.getEventByIdFromDB(id);
 
-    if(!result){
+    if (!result) {
       return res.status(404).json({
         success: false,
         message: "Event not found",
-      })
+      });
     }
 
     res.status(200).json({

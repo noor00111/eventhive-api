@@ -76,7 +76,14 @@ const updateEventFromDB = async (id: number, userId: number, payload: Partial<IE
     updated_at=NOW()
     WHERE id=$9 RETURNING *
   `,
-    [title, description, category, date, location, total_seats, soldTickets, price, id]
+    [title ?? null, 
+      description ?? null, 
+      category ?? null,
+      date ?? null, 
+      location ?? null, 
+      total_seats ?? null, 
+      soldTickets ?? null, 
+      price ?? null, id]
   );
   return result;
 };
