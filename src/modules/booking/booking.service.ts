@@ -48,7 +48,7 @@ const bookingCreatedInDB = async (payload: ICreateBooking, attendeeId: number) =
     UPDATE events 
     SET available_seats = available_seats - $1, updated_at = NOW()
     WHERE id = $2`,
-      [event_id, tickets_booked],
+      [tickets_booked, event_id],
     );
 
     await client.query("COMMIT");
@@ -83,6 +83,8 @@ const cancelBookingFromDB = async (id: number, userId: number) => {
   const client = await pool.connect();
 
   try {
+    await client.query("BEGIN");
+
     const bookingRes = await client.query(
       `SELECT * FROM bookings WHERE id=$1 FOR UPDATE`,
       [id],
@@ -118,7 +120,7 @@ const cancelBookingFromDB = async (id: number, userId: number) => {
 
     await client.query(
       `UPDATE events 
-      SET available_seats = available_seats - $1, updated_at = NOW()
+      SET available_seats = available_seats + $1, updated_at = NOW()
       WHERE id = $2`,
       [bookingRes.rows[0].tickets_booked, bookingRes.rows[0].event_id],
     );
