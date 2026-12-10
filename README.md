@@ -6,7 +6,9 @@ EventHive is a REST API for event management and ticket booking. Organizers crea
 https://event-hive-livid-five.vercel.app/api/v1
 
 ### Interview Video:
-[Watch the video]()
+[Watch the video-1](https://drive.google.com/file/d/133uiMCmda0qleZ-fMQaSGcDT05YUXLZu/view?usp=sharing)
+[Watch the video-2](https://drive.google.com/file/d/1iInCB6gDWH3wnGiqYYZcXtaELGILjw6q/view?usp=sharing)
+
 
 ## Features:
 * **Authentication**: Sign up and login with JWT. Passwords are hashed with bcryot.
@@ -33,7 +35,7 @@ https://event-hive-livid-five.vercel.app/api/v1
 
 ## Setup Instructions:
 
-## *Prerequisites
+## Prerequisites
 * Node.js 18 or newer
 * npm
 * A PostgreSQL database, local or hosted (for example Neon, supabase or railway) 
@@ -97,7 +99,7 @@ Base URL: /api/v1
 2. Organizers **can not book their own events**.
 3. Tickets can't be booked for an event whose date has **passed**.
 4. You can't book more tickets than *available_seats*
-5. Booking and cancelling run inside **database transaction** with row  locks (FOR UPDATE), so seat counts stay correct when many people book at once.
-6. A booking can't be cancelled **after the event has started**, or if it's already cancelled.
+5. Booking and cancelling run inside **database transactions** with row  locks (FOR UPDATE), so seat counts stay correct when many people book at once.
+6. A booking can't be cancelled **after the event has started**, or if it's **already cancelled**.
 7. *total_seats* can't be set lower than the number of **confirmed tickets already sold**.
-8.  An event with **confirmed booking** can't be deleted.
+8. An event with **confirmed booking** can't be deleted.
